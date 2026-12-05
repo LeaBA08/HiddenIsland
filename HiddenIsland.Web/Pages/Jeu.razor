@@ -10,7 +10,12 @@
                 Case ?uneCase = carte.ObtenirCase(x,y);
                 if (uneCase != null)
                 {
-                    <div class="case @CouleurDe(uneCase.Terrain)"></div>
+                    <div class="case @CouleurDe(uneCase.Terrain)">
+                        @if(x == heroATest.X && y == heroATest.Y)
+                        {
+                            <span>🧙</span>
+                        }
+                    </div>
                 }
             }
         </div>
@@ -25,10 +30,10 @@
 
         for (int i = 0; i < tableau.GetLength(0); i++) 
         { 
-        for (int j = 0; j < tableau.GetLength(1); j++) 
-        { 
-            tableau[i,j] = new Case(TypeCase.Herbe);
-        } 
+            for (int j = 0; j < tableau.GetLength(1); j++) 
+            { 
+                tableau[i,j] = new Case(TypeCase.Herbe);
+            } 
         }
         tableau[1,1] = new Case(TypeCase.Arbre);
         tableau[1,7] = new Case(TypeCase.Arbre);
@@ -45,4 +50,10 @@
         TypeCase.Batiment => "gris",
         _ => "noir"
     };
+
+    private class HerosA : Heros
+    {
+        public HerosA() : base("Heros A", 100, 20, 10){}  // Valeurs pour les points de vie, la force d'attaque et la force de défense.
+    }
+    private HerosA heroATest = new HerosA();
 }
