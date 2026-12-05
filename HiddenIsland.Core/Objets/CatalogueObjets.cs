@@ -13,13 +13,13 @@ public class CatalogueObjets
     );
 
     public static ObjetConsommable Nourriture = new ObjetConsommable(
-    "Nourriture",
-    "Permet de récupérer des points de vie"
-
+        "Nourriture",
+        "Permet de récupérer des points de vie"
     );
+
     public static ObjetPermanent Epee = new ObjetPermanent(
-    "Épée",
-    "Une arme pour attaquer les monstres"
+        "Épée",
+        "Une arme pour attaquer les monstres"
     );
 
     public static ObjetPermanent Arc = new ObjetPermanent(
@@ -31,9 +31,10 @@ public class CatalogueObjets
         "Bouclier",
         "Permet de se protéger des attaques"
     );
+
     public static ObjetPermanent CleBronze = new ObjetPermanent(
-    "Clé en bronze",
-    "Permet de débloquer la deuxième île"
+        "Clé en bronze",
+        "Permet de débloquer la deuxième île"
     );
 
     public static ObjetPermanent CleArgent = new ObjetPermanent(
@@ -45,5 +46,4 @@ public class CatalogueObjets
         "Clé en or",
         "Permet d'accéder à l'île secrète"
     );
-
 }

@@ -1,9 +1,15 @@
 namespace HiddenIsland.Core.Objets;
 
-public class ObjetPermanent : Objet
+public class Objet
 {
-    public ObjetPermanent(string nom, string description)
-        : base(nom, description, false)
+    public string Nom { get; set; }
+    public string Description { get; set; }
+    public bool EstConsommable { get; set; }
+
+    public Objet(string nom, string description, bool estConsommable)
     {
+        Nom = nom;
+        Description = description;
+        EstConsommable = estConsommable;
     }
 }

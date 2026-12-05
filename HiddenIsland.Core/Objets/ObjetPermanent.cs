@@ -1,4 +1,4 @@
-namespace HiddenIsland.Core.Objet;
+namespace HiddenIsland.Core.Objets;
 
 public class ObjetPermanent : Objet
 {
