@@ -8,4 +8,3 @@ public abstract class Monstre : Personnage
     }
 }
 
-// Choisir les trois différents types de monstres.
