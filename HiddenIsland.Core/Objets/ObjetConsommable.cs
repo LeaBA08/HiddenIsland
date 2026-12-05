@@ -1,4 +1,4 @@
-namespace HiddenIsland.Core;
+namespace HiddenIsland.Core.Objets;
 
 public class ObjetConsommable : Objet
 {
