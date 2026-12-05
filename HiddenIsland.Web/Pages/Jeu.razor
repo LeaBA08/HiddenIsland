@@ -1,0 +1,48 @@
+@page "/jeu"
+<h1>Hidden Island</h1>
+<p>@carte.Largeur et @carte.Hauteur</p>
+<div>
+    @for (int y = 0; y < carte.Hauteur; ++y)
+    {
+        <div class="ligne">
+            @for(int x = 0; x < carte.Largeur; ++x)
+            {
+                Case ?uneCase = carte.ObtenirCase(x,y);
+                if (uneCase != null)
+                {
+                    <div class="case @CouleurDe(uneCase.Terrain)"></div>
+                }
+            }
+        </div>
+    }
+</div>
+
+@code{
+    private Carte carte = CreerCarte();
+    private static Carte CreerCarte()
+    {
+        Case[,] tableau = new Case[8,8];
+
+        for (int i = 0; i < tableau.GetLength(0); i++) 
+        { 
+        for (int j = 0; j < tableau.GetLength(1); j++) 
+        { 
+            tableau[i,j] = new Case(TypeCase.Herbe);
+        } 
+        }
+        tableau[1,1] = new Case(TypeCase.Arbre);
+        tableau[1,7] = new Case(TypeCase.Arbre);
+        tableau[4,1] = new Case(TypeCase.Arbre);
+
+        Carte carte = new Carte(tableau);
+        return carte;
+    }
+
+    private static string CouleurDe(TypeCase type ) => type switch{
+        TypeCase.Herbe => "vertClair",
+        TypeCase.Fontaine => "bleu",
+        TypeCase.Arbre => "vertFonce",
+        TypeCase.Batiment => "gris",
+        _ => "noir"
+    };
+}

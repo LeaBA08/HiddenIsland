@@ -6,11 +6,10 @@
 # User-specific files
 *.rsuser
 *.suo
-*.user
+*.user <
 *.userosscache
 *.sln.docstates
 *.env
-
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
