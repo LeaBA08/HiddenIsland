@@ -12,23 +12,24 @@ public abstract class Heros : Personnage
     {
     }
 
-    public bool SeDeplacer(int dx, int dy, Carte carte)   // Colonne X et ligne Y, dx et dy sont les déplacements en X et Y, carte est la carte du jeu.
+    public bool Placer(int x, int y, Carte carte)
     {
-        int nouvelleX = X + dx;
-        int nouvelleY = Y + dy;
-
-        Case? destination = carte.ObtenirCase(nouvelleX, nouvelleY);
-
-        if (destination != null && destination.EstFranchissable())
+        if (carte.PeutMarcherSur(x, y))
         {
-            X = nouvelleX;
-            Y = nouvelleY;
+            X = x;
+            Y = y;
             return true;
         }
-
-        return false;
+        
+        return false; 
     }
+    
+    public bool SeDeplacer(int dx, int dy, Carte carte)   // Colonne X et ligne Y, dx et dy sont les déplacements en X et Y, carte est la carte du jeu.
+    {
+        return Placer(X + dx, Y + dy, carte);  // On essaie de placer le héros à la nouvelle position (X + dx, Y + dy) sur la carte.
+    }
+
 }
 
-// un monstre = un clé : Bronze, argent, or.
+// un monstre = une clé : Bronze, argent, or.
 // Choisir les trois différents types de héros.
