@@ -4,17 +4,20 @@ public class CatalogueObjets
 {
     public static ObjetConsommable Pansement = new ObjetConsommable(
         "Pansement",
-        "Permet de récupérer des points de vie"
+        "Permet de récupérer des points de vie",
+        "Soigne le joueur"
     );
 
     public static ObjetConsommable Potion = new ObjetConsommable(
         "Potion",
-        "Permet de récupérer des points de vie"
+        "Permet de récupérer des points de vie",
+          "Restaure les points de vie"
     );
 
     public static ObjetConsommable Nourriture = new ObjetConsommable(
         "Nourriture",
-        "Permet de récupérer des points de vie"
+        "Permet de récupérer des points de vie",
+        "Redonne de l'énergie"
     );
 
     public static ObjetPermanent Epee = new ObjetPermanent(
