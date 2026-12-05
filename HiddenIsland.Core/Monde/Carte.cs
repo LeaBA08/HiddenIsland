@@ -20,4 +20,10 @@ public class Carte
         }
         return Grille[x,y];
     }
+
+    public bool PeutMarcherSur(int x, int y)
+    {
+        Case? caseActuelle = ObtenirCase(x,y);
+        return (caseActuelle != null && caseActuelle.EstFranchissable() && EstDansLaLimite(x,y));
+    }
 }
