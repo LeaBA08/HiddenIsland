@@ -21,6 +21,10 @@
         </div>
     }
 </div>
+<button @onclick="() =>Bouger(-1,0)">Gauche</button>
+<button @onclick="() =>Bouger(0,-1)">Haut</button>
+<button @onclick="() =>Bouger(0,1)">Bas</button>
+<button @onclick="() =>Bouger(1,0)">Droite</button>
 
 @code{
     private Carte carte = CreerCarte();
@@ -56,4 +60,9 @@
         public HerosA() : base("Heros A", 100, 20, 10){}  // Valeurs pour les points de vie, la force d'attaque et la force de défense.
     }
     private HerosA heroATest = new HerosA();
+
+    private void Bouger(int dx, int dy)
+    {
+        heroATest.SeDeplacer(dx, dy, carte);
+    }
 }
