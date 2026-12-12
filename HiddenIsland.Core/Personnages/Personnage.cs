@@ -39,7 +39,7 @@ public abstract class Personnage
         return degat;
     }
 
-    public void Soigner(int points)
+    public virtual void Soigner(int points)
     {
         if (!EstVivant || points < 0)
         {
