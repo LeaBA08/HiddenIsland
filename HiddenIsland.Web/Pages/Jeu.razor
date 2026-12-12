@@ -10,13 +10,13 @@
                 if (uneCase != null)
                 {
                     <div class="case @CouleurDe(uneCase.Terrain)">
-                        @if(x == heroATest.X && y == heroATest.Y)
+                        @if(x == hero.X && y == hero.Y)
                         {
-                            <span>🧙</span>
+                            <span>@EmojiDe(hero)</span>
                         }
-                        @if (uneCase.ContientMonstre)
+                        @if (uneCase.Monstre != null)
                         {
-                            <span>👾</span>
+                            <span>@EmojiDe(uneCase.Monstre)</span>
                         }
                     </div>
                 }
@@ -62,20 +62,26 @@
         _ => "noir"
     };
 
-    private class HerosA : Heros
+    private static string EmojiDe(Personnage personne) => personne switch
     {
-        public HerosA() : base("Heros A", 100, 20, 10){}  // Valeurs pour les points de vie, la force d'attaque et la force de défense.
-    }
-    private HerosA heroATest = new HerosA();
+        Magicien => "🧙",
+        Fee => "🧚",
+        Sirene => "🧜",
+        Monstre => "🧌",
+        _ => "❓"
+    };
+
+    
+    private Sirene hero = new Sirene("Natsu");
 
     Monstre? monstreRencontre;
     private void Bouger(int dx, int dy)
     {
         monstreRencontre = null;
-        bool aBouge = heroATest.SeDeplacer(dx, dy, carte);
+        bool aBouge = hero.SeDeplacer(dx, dy, carte);
         if (aBouge)
         {
-            Case? caseHero = carte.ObtenirCase(heroATest.X, heroATest.Y);
+            Case? caseHero = carte.ObtenirCase(hero.X, hero.Y);
             if (caseHero != null && caseHero.ContientMonstre)
             {
                 monstreRencontre = caseHero.Monstre;
