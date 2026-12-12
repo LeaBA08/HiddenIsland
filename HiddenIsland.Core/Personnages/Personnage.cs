@@ -28,13 +28,15 @@ public abstract class Personnage
         PointsDeVie = Math.Max(0, PointsDeVie - degats);
     }
 
-    public virtual void Attaquer(Personnage cible)
+    public virtual int Attaquer(Personnage cible)
     {
         if (!EstVivant || !cible.EstVivant)
         {
-            return;
+            return 0;
         }
+        int degat = Math.Max(1, ForceAttaque - cible.ForceDefense);
         cible.RecevoirDegats(ForceAttaque - cible.ForceDefense);
+        return degat;
     }
 
     public void Soigner(int points)

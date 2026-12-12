@@ -1,6 +1,5 @@
 @page "/jeu"
 <h1>Hidden Island</h1>
-<p>@carte.Largeur et @carte.Hauteur</p>
 <div>
     @for (int y = 0; y < carte.Hauteur; ++y)
     {
@@ -15,12 +14,24 @@
                         {
                             <span>🧙</span>
                         }
+                        @if (uneCase.ContientMonstre)
+                        {
+                            <span>👾</span>
+                        }
                     </div>
                 }
             }
         </div>
     }
 </div>
+<button @onclick="() =>Bouger(-1,0)">Gauche</button>
+<button @onclick="() =>Bouger(0,-1)">Haut</button>
+<button @onclick="() =>Bouger(0,1)">Bas</button>
+<button @onclick="() =>Bouger(1,0)">Droite</button>
+@if (monstreRencontre != null)
+{
+    <p>Un monstre vous attaque!</p>
+}
 
 @code{
     private Carte carte = CreerCarte();
@@ -38,7 +49,7 @@
         tableau[1,1] = new Case(TypeCase.Arbre);
         tableau[1,7] = new Case(TypeCase.Arbre);
         tableau[4,1] = new Case(TypeCase.Arbre);
-
+        tableau[5,4].MettreUnMonstre(new MonstreA());
         Carte carte = new Carte(tableau);
         return carte;
     }
@@ -56,4 +67,21 @@
         public HerosA() : base("Heros A", 100, 20, 10){}  // Valeurs pour les points de vie, la force d'attaque et la force de défense.
     }
     private HerosA heroATest = new HerosA();
+
+    Monstre? monstreRencontre;
+    private void Bouger(int dx, int dy)
+    {
+        monstreRencontre = null;
+        bool aBouge = heroATest.SeDeplacer(dx, dy, carte);
+        if (aBouge)
+        {
+            Case? caseHero = carte.ObtenirCase(heroATest.X, heroATest.Y);
+            if (caseHero != null && caseHero.ContientMonstre)
+            {
+                monstreRencontre = caseHero.Monstre;
+            }
+        }
+    }
+
+    
 }
