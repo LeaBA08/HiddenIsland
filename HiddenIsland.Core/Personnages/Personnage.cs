@@ -37,7 +37,7 @@ public abstract class Personnage
         cible.RecevoirDegats(ForceAttaque - cible.ForceDefense);
     }
 
-    public void Soigner(int points)
+    public virtual void Soigner(int points)
     {
         if (!EstVivant || points < 0)
         {
