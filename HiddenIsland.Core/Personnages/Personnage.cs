@@ -35,7 +35,7 @@ public abstract class Personnage
             return 0;
         }
         int degat = Math.Max(1, ForceAttaque - cible.ForceDefense);
-        cible.RecevoirDegats(ForceAttaque - cible.ForceDefense);
+        cible.RecevoirDegats(degat);
         return degat;
     }
 
