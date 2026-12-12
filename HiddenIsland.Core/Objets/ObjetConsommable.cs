@@ -1,6 +1,6 @@
 namespace HiddenIsland.Core.Objets;
 
-public class ObjetConsommable : Objet
+public class ObjetConsommable : Objet, IUtilisable
 {
     public string Effet { get; set; }
 
