@@ -19,7 +19,7 @@ public abstract class Personnage
         PointsDeVie = pointsDeVieMax;
     }
 
-    public void RecevoirDegats(int degats)
+    public virtual void RecevoirDegats(int degats)
     {
         if (degats < 0)
         {
