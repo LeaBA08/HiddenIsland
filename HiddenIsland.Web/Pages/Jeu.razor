@@ -1,37 +1,50 @@
 @page "/jeu"
 <h1>Hidden Island</h1>
-<div>
-    @for (int y = 0; y < carte.Hauteur; ++y)
-    {
-        <div class="ligne">
-            @for(int x = 0; x < carte.Largeur; ++x)
-            {
-                Case ?uneCase = carte.ObtenirCase(x,y);
-                if (uneCase != null)
-                {
-                    <div class="case @CouleurDe(uneCase.Terrain)">
-                        @if(x == hero.X && y == hero.Y)
-                        {
-                            <span>@EmojiDe(hero)</span>
-                        }
-                        @if (uneCase.Monstre != null)
-                        {
-                            <span>@EmojiDe(uneCase.Monstre)</span>
-                        }
-                    </div>
-                }
-            }
-        </div>
-    }
-</div>
-<button @onclick="() =>Bouger(-1,0)">Gauche</button>
-<button @onclick="() =>Bouger(0,-1)">Haut</button>
-<button @onclick="() =>Bouger(0,1)">Bas</button>
-<button @onclick="() =>Bouger(1,0)">Droite</button>
 @if (monstreRencontre != null)
 {
-    <p>Un monstre vous attaque!</p>
+    <div class="panneau">
+        <h2> @monstreRencontre.Nom vous attaque!</h2>   
+        <p> @EmojiDe(hero) | @hero.Nom | PV : @hero.PointsDeVie / @hero.PointsDeVieMax</p>    
+        <p> @EmojiDe(monstreRencontre) | @monstreRencontre.Nom | PV : @monstreRencontre.PointsDeVie / @monstreRencontre.PointsDeVieMax</p>    
+        <button>Attaquer</button>
+        <button>Fuir</button>
+        <button>Objet</button>
+        <div class="journal"></div>
+    </div>
+} else
+{
+    <div>
+        @for (int y = 0; y < carte.Hauteur; ++y)
+        {
+            <div class="ligne">
+                @for(int x = 0; x < carte.Largeur; ++x)
+                {
+                    Case ?uneCase = carte.ObtenirCase(x,y);
+                    if (uneCase != null)
+                    {
+                        <div class="case @CouleurDe(uneCase.Terrain)">
+                            @if(x == hero.X && y == hero.Y)
+                            {
+                                <span>@EmojiDe(hero)</span>
+                            }
+                            @if (uneCase.Monstre != null)
+                            {
+                                <span>@EmojiDe(uneCase.Monstre)</span>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        }
+    </div>
+    <button @onclick="() =>Bouger(-1,0)">Gauche</button>
+    <button @onclick="() =>Bouger(0,-1)">Haut</button>
+    <button @onclick="() =>Bouger(0,1)">Bas</button>
+    <button @onclick="() =>Bouger(1,0)">Droite</button>
 }
+
+
+
 
 @code{
     private Carte carte = CreerCarte();
