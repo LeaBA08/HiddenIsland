@@ -1,37 +1,68 @@
 @page "/jeu"
 <h1>Hidden Island</h1>
-<div>
-    @for (int y = 0; y < carte.Hauteur; ++y)
-    {
-        <div class="ligne">
-            @for(int x = 0; x < carte.Largeur; ++x)
-            {
-                Case ?uneCase = carte.ObtenirCase(x,y);
-                if (uneCase != null)
-                {
-                    <div class="case @CouleurDe(uneCase.Terrain)">
-                        @if(x == hero.X && y == hero.Y)
-                        {
-                            <span>@EmojiDe(hero)</span>
-                        }
-                        @if (uneCase.Monstre != null)
-                        {
-                            <span>@EmojiDe(uneCase.Monstre)</span>
-                        }
-                    </div>
-                }
-            }
-        </div>
-    }
-</div>
-<button @onclick="() =>Bouger(-1,0)">Gauche</button>
-<button @onclick="() =>Bouger(0,-1)">Haut</button>
-<button @onclick="() =>Bouger(0,1)">Bas</button>
-<button @onclick="() =>Bouger(1,0)">Droite</button>
 @if (monstreRencontre != null)
 {
-    <p>Un monstre vous attaque!</p>
+    <div class="panneau">
+        <h2> @monstreRencontre.Nom vous attaque!</h2>   
+        <p> @EmojiDe(hero) | @hero.Nom | PV : @hero.PointsDeVie / @hero.PointsDeVieMax</p>    
+        <p> @EmojiDe(monstreRencontre) | @monstreRencontre.Nom | PV : @monstreRencontre.PointsDeVie / @monstreRencontre.PointsDeVieMax</p>    
+        @if (hero.EstVivant && monstreRencontre.EstVivant)
+        {
+            <button @onclick="ActionAttaquer">Attaquer</button>
+            <button>Fuir</button>
+            <button>Objet</button>
+        } else if (hero.EstVivant)
+        {
+           <button @onclick="Continuer">Continuer ?</button>
+        } else
+        {
+            <p>Game over...</p>
+            <button @onclick="Recommencer">Recommencer ?</button>
+        }
+
+        
+        
+        <div class="journal">
+            @foreach (string ligne in notes)
+            {
+                <p>@ligne</p>
+            }
+        </div>
+    </div>
+} else
+{
+    <div>
+        @for (int y = 0; y < carte.Hauteur; ++y)
+        {
+            <div class="ligne">
+                @for(int x = 0; x < carte.Largeur; ++x)
+                {
+                    Case ?uneCase = carte.ObtenirCase(x,y);
+                    if (uneCase != null)
+                    {
+                        <div class="case @CouleurDe(uneCase.Terrain)">
+                            @if(x == hero.X && y == hero.Y)
+                            {
+                                <span>@EmojiDe(hero)</span>
+                            }
+                            @if (uneCase.Monstre != null)
+                            {
+                                <span>@EmojiDe(uneCase.Monstre)</span>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        }
+    </div>
+    <button @onclick="() =>Bouger(-1,0)">Gauche</button>
+    <button @onclick="() =>Bouger(0,-1)">Haut</button>
+    <button @onclick="() =>Bouger(0,1)">Bas</button>
+    <button @onclick="() =>Bouger(1,0)">Droite</button>
 }
+
+
+
 
 @code{
     private Carte carte = CreerCarte();
@@ -71,22 +102,69 @@
         _ => "❓"
     };
 
-    
+
     private Sirene hero = new Sirene("Natsu");
 
     Monstre? monstreRencontre;
+    private List<string> notes = new();
+
+    private Case? ObtenirCase()
+    {
+        Case? caseHero = carte.ObtenirCase(hero.X, hero.Y);
+        return caseHero;
+    }
+
     private void Bouger(int dx, int dy)
     {
         monstreRencontre = null;
         bool aBouge = hero.SeDeplacer(dx, dy, carte);
         if (aBouge)
         {
-            Case? caseHero = carte.ObtenirCase(hero.X, hero.Y);
+            Case? caseHero = ObtenirCase();
             if (caseHero != null && caseHero.ContientMonstre)
             {
                 monstreRencontre = caseHero.Monstre;
+                notes.Clear();
             }
         }
+    }
+
+    public void ActionAttaquer()
+    {
+        if (monstreRencontre == null)
+        {
+            return;
+        }
+        int degats = hero.Attaquer(monstreRencontre);
+        notes.Add($"{hero.Nom} fait {degats} de dégâts à {monstreRencontre.Nom}");
+        if (monstreRencontre.EstVivant)
+        {
+            degats = monstreRencontre.Attaquer(hero);
+            notes.Add($"{monstreRencontre.Nom} fait {degats} de dégâts à {hero.Nom}");
+        } else
+        {
+            Case? caseHero = ObtenirCase();
+            if (caseHero != null)
+            {
+                caseHero.EnleverMonstre();
+                notes.Add("Victoire !!");   
+            }
+        }
+
+    }
+
+    public void Continuer()
+    {
+        monstreRencontre = null;
+    }
+
+    public void Recommencer()
+    {
+        carte = CreerCarte();
+        hero = new Sirene("Natsu");
+        monstreRencontre = null;
+        notes.Clear();
+
     }
 
     
