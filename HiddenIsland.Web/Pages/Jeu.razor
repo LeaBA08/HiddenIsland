@@ -6,9 +6,22 @@
         <h2> @monstreRencontre.Nom vous attaque!</h2>   
         <p> @EmojiDe(hero) | @hero.Nom | PV : @hero.PointsDeVie / @hero.PointsDeVieMax</p>    
         <p> @EmojiDe(monstreRencontre) | @monstreRencontre.Nom | PV : @monstreRencontre.PointsDeVie / @monstreRencontre.PointsDeVieMax</p>    
-        <button @onclick="ActionAttaquer">Attaquer</button>
-        <button>Fuir</button>
-        <button>Objet</button>
+        @if (hero.EstVivant && monstreRencontre.EstVivant)
+        {
+            <button @onclick="ActionAttaquer">Attaquer</button>
+            <button>Fuir</button>
+            <button>Objet</button>
+        } else if (hero.EstVivant)
+        {
+           <button @onclick="Continuer">Continuer ?</button>
+        } else
+        {
+            <p>Game over...</p>
+            <button @onclick="Recommencer">Recommencer ?</button>
+        }
+
+        
+        
         <div class="journal">
             @foreach (string ligne in notes)
             {
@@ -95,13 +108,19 @@
     Monstre? monstreRencontre;
     private List<string> notes = new();
 
+    private Case? ObtenirCase()
+    {
+        Case? caseHero = carte.ObtenirCase(hero.X, hero.Y);
+        return caseHero;
+    }
+
     private void Bouger(int dx, int dy)
     {
         monstreRencontre = null;
         bool aBouge = hero.SeDeplacer(dx, dy, carte);
         if (aBouge)
         {
-            Case? caseHero = carte.ObtenirCase(hero.X, hero.Y);
+            Case? caseHero = ObtenirCase();
             if (caseHero != null && caseHero.ContientMonstre)
             {
                 monstreRencontre = caseHero.Monstre;
@@ -122,7 +141,29 @@
         {
             degats = monstreRencontre.Attaquer(hero);
             notes.Add($"{monstreRencontre.Nom} fait {degats} de dégâts à {hero.Nom}");
+        } else
+        {
+            Case? caseHero = ObtenirCase();
+            if (caseHero != null)
+            {
+                caseHero.EnleverMonstre();
+                notes.Add("Victoire !!");   
+            }
         }
+
+    }
+
+    public void Continuer()
+    {
+        monstreRencontre = null;
+    }
+
+    public void Recommencer()
+    {
+        carte = CreerCarte();
+        hero = new Sirene("Natsu");
+        monstreRencontre = null;
+        notes.Clear();
 
     }
 
