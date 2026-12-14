@@ -6,10 +6,15 @@
         <h2> @monstreRencontre.Nom vous attaque!</h2>   
         <p> @EmojiDe(hero) | @hero.Nom | PV : @hero.PointsDeVie / @hero.PointsDeVieMax</p>    
         <p> @EmojiDe(monstreRencontre) | @monstreRencontre.Nom | PV : @monstreRencontre.PointsDeVie / @monstreRencontre.PointsDeVieMax</p>    
-        <button>Attaquer</button>
+        <button @onclick="ActionAttaquer">Attaquer</button>
         <button>Fuir</button>
         <button>Objet</button>
-        <div class="journal"></div>
+        <div class="journal">
+            @foreach (string ligne in notes)
+            {
+                <p>@ligne</p>
+            }
+        </div>
     </div>
 } else
 {
@@ -84,10 +89,12 @@
         _ => "❓"
     };
 
-    
+
     private Sirene hero = new Sirene("Natsu");
 
     Monstre? monstreRencontre;
+    private List<string> notes = new();
+
     private void Bouger(int dx, int dy)
     {
         monstreRencontre = null;
@@ -98,8 +105,25 @@
             if (caseHero != null && caseHero.ContientMonstre)
             {
                 monstreRencontre = caseHero.Monstre;
+                notes.Clear();
             }
         }
+    }
+
+    public void ActionAttaquer()
+    {
+        if (monstreRencontre == null)
+        {
+            return;
+        }
+        int degats = hero.Attaquer(monstreRencontre);
+        notes.Add($"{hero.Nom} fait {degats} de dégâts à {monstreRencontre.Nom}");
+        if (monstreRencontre.EstVivant)
+        {
+            degats = monstreRencontre.Attaquer(hero);
+            notes.Add($"{monstreRencontre.Nom} fait {degats} de dégâts à {hero.Nom}");
+        }
+
     }
 
     
