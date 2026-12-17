@@ -1,11 +1,11 @@
 using HiddenIsland.Core.Monde;
 using HiddenIsland.Core.Personnages;
+using HiddenIsland.Core.Combats;
 
 namespace HiddenIsland.Web.Pages;
 
 public partial class Jeu
 {
-    // tout le contenu de l'ancien @code, sans l'accolade englobante
     private Carte carte = CreerCarte();
     private static Carte CreerCarte()
     {
@@ -46,8 +46,7 @@ public partial class Jeu
 
     private Sirene hero = new Sirene("Natsu");
 
-    Monstre? monstreRencontre;
-    private List<string> notes = new();
+    Combat? combat;
 
     private Case? ObtenirCase()
     {
@@ -57,38 +56,31 @@ public partial class Jeu
 
     private void Bouger(int dx, int dy)
     {
-        monstreRencontre = null;
+        combat = null;
         bool aBouge = hero.SeDeplacer(dx, dy, carte);
         if (aBouge)
         {
             Case? caseHero = ObtenirCase();
             if (caseHero != null && caseHero.ContientMonstre)
             {
-                monstreRencontre = caseHero.Monstre;
-                notes.Clear();
+                combat = new Combat(hero, caseHero.Monstre);
             }
         }
     }
 
     public void ActionAttaquer()
     {
-        if (monstreRencontre == null)
+        if (combat == null)
         {
             return;
         }
-        int degats = hero.Attaquer(monstreRencontre);
-        notes.Add($"{hero.Nom} fait {degats} de dégâts à {monstreRencontre.Nom}");
-        if (monstreRencontre.EstVivant)
-        {
-            degats = monstreRencontre.Attaquer(hero);
-            notes.Add($"{monstreRencontre.Nom} fait {degats} de dégâts à {hero.Nom}");
-        } else
+        combat.JouerTour();
+        if (combat.HerosGagne)
         {
             Case? caseHero = ObtenirCase();
             if (caseHero != null)
             {
-                caseHero.EnleverMonstre();
-                notes.Add("Victoire !!");   
+                caseHero.EnleverMonstre();  
             }
         }
 
@@ -96,15 +88,14 @@ public partial class Jeu
 
     public void Continuer()
     {
-        monstreRencontre = null;
+        combat = null;
     }
 
     public void Recommencer()
     {
         carte = CreerCarte();
         hero = new Sirene("Natsu");
-        monstreRencontre = null;
-        notes.Clear();
+        combat = null;
 
     }
 }

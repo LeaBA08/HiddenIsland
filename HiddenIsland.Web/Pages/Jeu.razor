@@ -1,17 +1,17 @@
 @page "/jeu"
 <h1>Hidden Island</h1>
-@if (monstreRencontre != null)
+@if (combat != null)
 {
     <div class="panneau">
-        <h2> @monstreRencontre.Nom vous attaque!</h2>   
-        <p> @EmojiDe(hero) | @hero.Nom | PV : @hero.PointsDeVie / @hero.PointsDeVieMax</p>    
-        <p> @EmojiDe(monstreRencontre) | @monstreRencontre.Nom | PV : @monstreRencontre.PointsDeVie / @monstreRencontre.PointsDeVieMax</p>    
-        @if (hero.EstVivant && monstreRencontre.EstVivant)
+        <h2> @combat.Adversaire.Nom vous attaque!</h2>   
+        <p> @EmojiDe(combat.Joueur) | @combat.Joueur.Nom | PV : @combat.Joueur.PointsDeVie / @combat.Joueur.PointsDeVieMax</p>    
+        <p> @EmojiDe(combat.Adversaire) | @combat.Adversaire.Nom | PV : @combat.Adversaire.PointsDeVie / @combat.Adversaire.PointsDeVieMax</p>    
+        @if (!combat.EstTermine)
         {
             <button @onclick="ActionAttaquer">Attaquer</button>
             <button>Fuir</button>
             <button>Objet</button>
-        } else if (hero.EstVivant)
+        } else if (combat.HerosGagne)
         {
            <button @onclick="Continuer">Continuer ?</button>
         } else
@@ -23,7 +23,7 @@
         
         
         <div class="journal">
-            @foreach (string ligne in notes)
+            @foreach (string ligne in combat.Journal)
             {
                 <p>@ligne</p>
             }
