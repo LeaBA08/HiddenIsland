@@ -61,7 +61,7 @@ public partial class Jeu
         if (aBouge)
         {
             Case? caseHero = ObtenirCase();
-            if (caseHero != null && caseHero.ContientMonstre)
+            if (caseHero != null && caseHero.Monstre != null)
             {
                 combat = new Combat(hero, caseHero.Monstre);
             }
