@@ -1,0 +1,101 @@
+using HiddenIsland.Core.Monde;
+using HiddenIsland.Core.Personnages;
+using HiddenIsland.Core.Combats;
+
+namespace HiddenIsland.Web.Pages;
+
+public partial class Jeu
+{
+    private Carte carte = CreerCarte();
+    private static Carte CreerCarte()
+    {
+        Case[,] tableau = new Case[8,8];
+
+        for (int i = 0; i < tableau.GetLength(0); i++) 
+        { 
+            for (int j = 0; j < tableau.GetLength(1); j++) 
+            { 
+                tableau[i,j] = new Case(TypeCase.Herbe);
+            } 
+        }
+        tableau[1,1] = new Case(TypeCase.Arbre);
+        tableau[1,7] = new Case(TypeCase.Arbre);
+        tableau[4,1] = new Case(TypeCase.Arbre);
+        tableau[5,4].MettreUnMonstre(new MonstreA());
+        Carte carte = new Carte(tableau);
+        return carte;
+    }
+
+    private static string CouleurDe(TypeCase type ) => type switch{
+        TypeCase.Herbe => "vertClair",
+        TypeCase.Fontaine => "bleu",
+        TypeCase.Arbre => "vertFonce",
+        TypeCase.Batiment => "gris",
+        _ => "noir"
+    };
+
+    private static string EmojiDe(Personnage personne) => personne switch
+    {
+        Magicien => "🧙",
+        Fee => "🧚",
+        Sirene => "🧜",
+        Monstre => "🧌",
+        _ => "❓"
+    };
+
+
+    private Sirene hero = new Sirene("Natsu");
+
+    Combat? combat;
+
+    private Case? ObtenirCase()
+    {
+        Case? caseHero = carte.ObtenirCase(hero.X, hero.Y);
+        return caseHero;
+    }
+
+    private void Bouger(int dx, int dy)
+    {
+        combat = null;
+        bool aBouge = hero.SeDeplacer(dx, dy, carte);
+        if (aBouge)
+        {
+            Case? caseHero = ObtenirCase();
+            if (caseHero != null && caseHero.ContientMonstre)
+            {
+                combat = new Combat(hero, caseHero.Monstre);
+            }
+        }
+    }
+
+    public void ActionAttaquer()
+    {
+        if (combat == null)
+        {
+            return;
+        }
+        combat.JouerTour();
+        if (combat.HerosGagne)
+        {
+            Case? caseHero = ObtenirCase();
+            if (caseHero != null)
+            {
+                caseHero.EnleverMonstre();  
+            }
+        }
+
+    }
+
+    public void Continuer()
+    {
+        combat = null;
+    }
+
+    public void Recommencer()
+    {
+        carte = CreerCarte();
+        hero = new Sirene("Natsu");
+        combat = null;
+
+    }
+}
