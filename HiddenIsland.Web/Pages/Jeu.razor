@@ -1,87 +1,63 @@
 @page "/jeu"
 <h1>Hidden Island</h1>
-<div>
-    @for (int y = 0; y < carte.Hauteur; ++y)
-    {
-        <div class="ligne">
-            @for(int x = 0; x < carte.Largeur; ++x)
+@if (combat != null)
+{
+    <div class="panneau">
+        <h2> @combat.Adversaire.Nom vous attaque!</h2>   
+        <p> @EmojiDe(combat.Joueur) | @combat.Joueur.Nom | PV : @combat.Joueur.PointsDeVie / @combat.Joueur.PointsDeVieMax</p>    
+        <p> @EmojiDe(combat.Adversaire) | @combat.Adversaire.Nom | PV : @combat.Adversaire.PointsDeVie / @combat.Adversaire.PointsDeVieMax</p>    
+        @if (!combat.EstTermine)
+        {
+            <button @onclick="ActionAttaquer">Attaquer</button>
+            <button>Fuir</button>
+            <button>Objet</button>
+        } else if (combat.HerosGagne)
+        {
+           <button @onclick="Continuer">Continuer ?</button>
+        } else
+        {
+            <p>Game over...</p>
+            <button @onclick="Recommencer">Recommencer ?</button>
+        }
+
+        
+        
+        <div class="journal">
+            @foreach (string ligne in combat.Journal)
             {
-                Case ?uneCase = carte.ObtenirCase(x,y);
-                if (uneCase != null)
-                {
-                    <div class="case @CouleurDe(uneCase.Terrain)">
-                        @if(x == heroATest.X && y == heroATest.Y)
-                        {
-                            <span>🧙</span>
-                        }
-                        @if (uneCase.ContientMonstre)
-                        {
-                            <span>👾</span>
-                        }
-                    </div>
-                }
+                <p>@ligne</p>
             }
         </div>
-    }
-</div>
-<button @onclick="() =>Bouger(-1,0)">Gauche</button>
-<button @onclick="() =>Bouger(0,-1)">Haut</button>
-<button @onclick="() =>Bouger(0,1)">Bas</button>
-<button @onclick="() =>Bouger(1,0)">Droite</button>
-@if (monstreRencontre != null)
+    </div>
+} else
 {
-    <p>Un monstre vous attaque!</p>
-}
-
-@code{
-    private Carte carte = CreerCarte();
-    private static Carte CreerCarte()
-    {
-        Case[,] tableau = new Case[8,8];
-
-        for (int i = 0; i < tableau.GetLength(0); i++) 
-        { 
-            for (int j = 0; j < tableau.GetLength(1); j++) 
-            { 
-                tableau[i,j] = new Case(TypeCase.Herbe);
-            } 
-        }
-        tableau[1,1] = new Case(TypeCase.Arbre);
-        tableau[1,7] = new Case(TypeCase.Arbre);
-        tableau[4,1] = new Case(TypeCase.Arbre);
-        tableau[5,4].MettreUnMonstre(new MonstreA());
-        Carte carte = new Carte(tableau);
-        return carte;
-    }
-
-    private static string CouleurDe(TypeCase type ) => type switch{
-        TypeCase.Herbe => "vertClair",
-        TypeCase.Fontaine => "bleu",
-        TypeCase.Arbre => "vertFonce",
-        TypeCase.Batiment => "gris",
-        _ => "noir"
-    };
-
-    private class HerosA : Heros
-    {
-        public HerosA() : base("Heros A", 100, 20, 10){}  // Valeurs pour les points de vie, la force d'attaque et la force de défense.
-    }
-    private HerosA heroATest = new HerosA();
-
-    Monstre? monstreRencontre;
-    private void Bouger(int dx, int dy)
-    {
-        monstreRencontre = null;
-        bool aBouge = heroATest.SeDeplacer(dx, dy, carte);
-        if (aBouge)
+    <div>
+        @for (int y = 0; y < carte.Hauteur; ++y)
         {
-            Case? caseHero = carte.ObtenirCase(heroATest.X, heroATest.Y);
-            if (caseHero != null && caseHero.ContientMonstre)
-            {
-                monstreRencontre = caseHero.Monstre;
-            }
+            <div class="ligne">
+                @for(int x = 0; x < carte.Largeur; ++x)
+                {
+                    Case ?uneCase = carte.ObtenirCase(x,y);
+                    if (uneCase != null)
+                    {
+                        <div class="case @CouleurDe(uneCase.Terrain)">
+                            @if(x == hero.X && y == hero.Y)
+                            {
+                                <span>@EmojiDe(hero)</span>
+                            }
+                            @if (uneCase.Monstre != null)
+                            {
+                                <span>@EmojiDe(uneCase.Monstre)</span>
+                            }
+                        </div>
+                    }
+                }
+            </div>
         }
-    }
-
-    
+    </div>
+    <button @onclick="() =>Bouger(-1,0)">Gauche</button>
+    <button @onclick="() =>Bouger(0,-1)">Haut</button>
+    <button @onclick="() =>Bouger(0,1)">Bas</button>
+    <button @onclick="() =>Bouger(1,0)">Droite</button>
 }
+
