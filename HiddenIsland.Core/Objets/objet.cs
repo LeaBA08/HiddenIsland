@@ -1,15 +1,13 @@
 namespace HiddenIsland.Core.Objets;
 
-public class Objet
+public abstract class Objet
 {
-    public string Nom { get; set; }
-    public string Description { get; set; }
-    public bool EstConsommable { get; set; }
+    public string Nom { get; }
+    public string Description { get; }
 
-    public Objet(string nom, string description, bool estConsommable)
+    protected Objet(string nom, string description)
     {
         Nom = nom;
         Description = description;
-        EstConsommable = estConsommable;
     }
 }

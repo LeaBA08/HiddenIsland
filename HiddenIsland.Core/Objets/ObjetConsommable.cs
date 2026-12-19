@@ -1,17 +1,23 @@
+using HiddenIsland.Core.Personnages;
+
 namespace HiddenIsland.Core.Objets;
 
 public class ObjetConsommable : Objet, IUtilisable
 {
-    public string Effet { get; set; }
+    public int PointsDeSoin { get; }
 
-    public ObjetConsommable(string nom, string description, string effet)
-        : base(nom, description, true)
+    public ObjetConsommable(string nom, string description, int pointsDeSoin)
+        : base(nom, description)
     {
-        Effet = effet;
+        PointsDeSoin = pointsDeSoin;
     }
-
-    public void Utiliser()
+    public string Utiliser(Personnage cible)
     {
-        Console.WriteLine($"{Nom} a été utilisé : {Effet}");
+        if (!cible.EstVivant)
+            return $"{cible.Nom} est KO !";
+
+        cible.Soigner(PointsDeSoin);
+
+        return $"{cible.Nom} récupère {PointsDeSoin} points de vie.";
     }
 }
