@@ -1,6 +1,8 @@
+using HiddenIsland.Core.Personnages;
+
 namespace HiddenIsland.Core.Objets;
 
 public interface IUtilisable
 {
-    void Utiliser();
+    string Utiliser(Personnage cible);
 }

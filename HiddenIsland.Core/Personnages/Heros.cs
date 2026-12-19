@@ -1,8 +1,58 @@
 using HiddenIsland.Core.Monde;
+using HiddenIsland.Core.Objets;
+using System.Collections.Generic;
+
 namespace HiddenIsland.Core.Personnages;
 
 public abstract class Heros : Personnage
 {
+    // Ajouts pour la gestion des objets
+    private readonly List<ObjetPermanent> objetsEquipes = new();
+    private readonly List<Objet> inventaire = new();
+
+    public IReadOnlyList<Objet> Inventaire => inventaire;
+
+    public bool Equiper(ObjetPermanent objet)
+    {
+        if (objet == null || objetsEquipes.Contains(objet))
+            return false;
+
+        objetsEquipes.Add(objet);
+
+        ForceAttaque += objet.BonusAttaque;
+        ForceDefense += objet.BonusDefense;
+
+        return true;
+    }
+
+    public bool Ramasser(Objet objet)
+    {
+        if (objet == null || inventaire.Contains(objet))
+            return false;
+
+        inventaire.Add(objet);
+        return true;
+    }
+
+    public bool RamasserDepuisCase(Case caseActuelle)
+    {
+        if (caseActuelle == null || !caseActuelle.ContientObjet)
+            return false;
+
+        if (Ramasser(caseActuelle.Objet!))
+        {
+            caseActuelle.EnleverObjet();
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool Possede(Objet objet)
+    {
+        return inventaire.Contains(objet);
+    }
+
     public int X { get; private set; }
 
     public int Y { get; private set; }
