@@ -1,6 +1,7 @@
 using HiddenIsland.Core.Monde;
 using HiddenIsland.Core.Personnages;
 using HiddenIsland.Core.Combats;
+using HiddenIsland.Core.Objets;
 
 namespace HiddenIsland.Web.Pages;
 
@@ -22,6 +23,8 @@ public partial class Jeu
         tableau[1,7] = new Case(TypeCase.Arbre);
         tableau[4,1] = new Case(TypeCase.Arbre);
         tableau[5,4].MettreUnMonstre(new MonstreA());
+        tableau[3,3].MettreUnObjet(CatalogueObjets.Potion);
+        tableau[2,1].MettreUnObjet(CatalogueObjets.Epee);
         Carte carte = new Carte(tableau);
         return carte;
     }
@@ -42,6 +45,15 @@ public partial class Jeu
         Monstre => "🧌",
         _ => "❓"
     };
+    private static string EmojiObjet(Objet objet) => objet switch
+    {
+        ObjetConsommable => "🧪",
+        ObjetPermanent => "⚔️",
+        _ => "❓"
+    };
+    private string? message;
+    int dernierDx;
+    int dernierDy;
 
 
     private Sirene hero = new Sirene("Natsu");
@@ -56,16 +68,33 @@ public partial class Jeu
 
     private void Bouger(int dx, int dy)
     {
+        message = null;
         combat = null;
         bool aBouge = hero.SeDeplacer(dx, dy, carte);
         if (aBouge)
         {
+            dernierDx = dx;
+            dernierDy = dy;
             Case? caseHero = ObtenirCase();
             if (caseHero != null && caseHero.Monstre != null)
             {
                 combat = new Combat(hero, caseHero.Monstre);
+            } else if (caseHero != null && caseHero.Objet != null)
+            {
+                string nomObjet = caseHero.Objet.Nom;
+                if (hero.RamasserDepuisCase(caseHero))
+                {
+                    message = "Vous ramassez " + nomObjet;
+                }
             }
         }
+    }
+
+    public void Fuir()
+    {
+        hero.SeDeplacer(-dernierDx, -dernierDy, carte);
+        combat = null;
+        message = "Vous prenez la fuite...";
     }
 
     public void ActionAttaquer()
@@ -93,6 +122,7 @@ public partial class Jeu
 
     public void Recommencer()
     {
+        message = null;
         carte = CreerCarte();
         hero = new Sirene("Natsu");
         combat = null;

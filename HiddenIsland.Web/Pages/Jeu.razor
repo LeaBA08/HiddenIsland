@@ -1,4 +1,5 @@
 @page "/jeu"
+@using HiddenIsland.Core.Objets
 <h1>Hidden Island</h1>
 @if (combat != null)
 {
@@ -9,7 +10,7 @@
         @if (!combat.EstTermine)
         {
             <button @onclick="ActionAttaquer">Attaquer</button>
-            <button>Fuir</button>
+            <button @onclick="Fuir">Fuir</button>
             <button>Objet</button>
         } else if (combat.HerosGagne)
         {
@@ -49,6 +50,10 @@
                             {
                                 <span>@EmojiDe(uneCase.Monstre)</span>
                             }
+                            @if (uneCase.Objet != null)
+                            {
+                                <span>@EmojiObjet(uneCase.Objet)</span>
+                            }
                         </div>
                     }
                 }
@@ -59,5 +64,23 @@
     <button @onclick="() =>Bouger(0,-1)">Haut</button>
     <button @onclick="() =>Bouger(0,1)">Bas</button>
     <button @onclick="() =>Bouger(1,0)">Droite</button>
+    <h2>Inventaire: </h2>
+    <ul>
+        @if (hero.Inventaire.Count == 0)
+        {
+            <li>Inventaire vide</li>
+        }
+        else{
+            foreach (Objet item in hero.Inventaire)
+            {
+                <li>@item.Nom</li>
+            }
+        }
+
+    </ul>
+    @if (message != null)
+    {
+        <span>@message</span>
+    }
 }
 
