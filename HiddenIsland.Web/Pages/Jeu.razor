@@ -10,7 +10,7 @@
         @if (!combat.EstTermine)
         {
             <button @onclick="ActionAttaquer">Attaquer</button>
-            <button>Fuir</button>
+            <button @onclick="Fuir">Fuir</button>
             <button>Objet</button>
         } else if (combat.HerosGagne)
         {
@@ -68,7 +68,7 @@
     <ul>
         @if (hero.Inventaire.Count == 0)
         {
-            <p>Inventaire vide</p>
+            <li>Inventaire vide</li>
         }
         else{
             foreach (Objet item in hero.Inventaire)

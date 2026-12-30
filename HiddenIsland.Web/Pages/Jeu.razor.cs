@@ -52,6 +52,8 @@ public partial class Jeu
         _ => "❓"
     };
     private string? message;
+    int dernierDx;
+    int dernierDy;
 
 
     private Sirene hero = new Sirene("Natsu");
@@ -71,6 +73,8 @@ public partial class Jeu
         bool aBouge = hero.SeDeplacer(dx, dy, carte);
         if (aBouge)
         {
+            dernierDx = dx;
+            dernierDy = dy;
             Case? caseHero = ObtenirCase();
             if (caseHero != null && caseHero.Monstre != null)
             {
@@ -84,6 +88,13 @@ public partial class Jeu
                 }
             }
         }
+    }
+
+    public void Fuir()
+    {
+        hero.SeDeplacer(-dernierDx, -dernierDy, carte);
+        combat = null;
+        message = "Vous prenez la fuite...";
     }
 
     public void ActionAttaquer()
@@ -111,6 +122,7 @@ public partial class Jeu
 
     public void Recommencer()
     {
+        message = null;
         carte = CreerCarte();
         hero = new Sirene("Natsu");
         combat = null;
