@@ -1,7 +1,19 @@
 @page "/jeu"
 @using HiddenIsland.Core.Objets
 <h1>Hidden Island</h1>
-@if (combat != null)
+@if (hero == null)
+{
+    <h2>Choisissez un héro!</h2>
+    <h2>Quel est son nom?</h2>
+    <input @bind="nomJoueur" />
+    <button @onclick='() =>ChoisirHero(new Magicien(nomJoueur))'>Magicien 🧙</button>
+    <button @onclick='() =>ChoisirHero(new Fee(nomJoueur))'>Fée 🧚</button>
+    <button @onclick='() =>ChoisirHero(new Sirene(nomJoueur))'>Sirène 🧜</button>
+    
+    
+    
+}
+else if (combat != null)
 {
     <div class="panneau">
         <h2> @combat.Adversaire.Nom vous attaque!</h2>   
